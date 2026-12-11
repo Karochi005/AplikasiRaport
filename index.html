@@ -596,6 +596,7 @@
                 <th class="sticky-col-1 py-3 px-2 text-center font-semibold bg-warm-100 text-slate-700 border-b border-r border-warm-200 w-12">No</th>
                 <th class="sticky-col-2 py-3 px-3 font-semibold bg-warm-100 text-slate-800 border-b border-r border-warm-200 min-w-[200px]">Nama Siswa</th>
                 <th class="py-3 px-3 text-center font-semibold bg-warm-100 text-slate-700 border-b border-r border-warm-200 w-24">Kelas</th>
+                <th class="py-3 px-3 text-center font-semibold bg-slate-100 text-slate-700 border-b border-r border-warm-200 w-32" title="Kolom pembanding murni, tidak memengaruhi perhitungan">Nilai Smt Lalu</th>
                 <th class="py-3 px-3 text-center font-bold bg-indigo-50 text-indigo-900 border-b border-r border-warm-200 w-32">Input Nilai SAS</th>
                 <th class="py-3 px-3 text-center font-bold bg-brand-100 text-brand-900 border-b border-r border-warm-200 w-36">Input Nilai Akhir Rapor</th>
                 <th class="py-3 px-3 text-center font-semibold bg-amber-50/70 text-amber-900 border-b border-r border-warm-200 w-32">Auto Rerata TP</th>
@@ -609,7 +610,7 @@
           </table>
         </div>
         <div class="px-5 py-3 bg-warm-50 border-t border-warm-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Tip: Salin 2 kolom (<strong>SAS</strong> & <strong>Nilai Akhir Rapor</strong>) dari Excel lalu tekan <strong>Ctrl+V</strong> pada sel baris pertama.</span>
+          <span>Tip: Salin 3 kolom (<strong>Nilai Smt Lalu</strong>, <strong>SAS</strong>, <strong>Nilai Akhir Rapor</strong>) dari Excel lalu tekan <strong>Ctrl+V</strong> pada sel baris pertama.</span>
           <button onclick="switchTab('hasil_generate')" class="inline-flex items-center gap-1.5 text-brand-700 font-semibold hover:underline">
             <span>Lihat Rincian Lengkap TP 1–<span id="hint-tp-count">5</span> & STS</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
@@ -762,6 +763,7 @@
                 <th class="sticky-col-1 py-3 px-2 text-center font-semibold bg-warm-100 text-slate-700 border-b border-r border-warm-200 w-12">No</th>
                 <th class="sticky-col-2 py-3 px-3 font-semibold bg-warm-100 text-slate-800 border-b border-r border-warm-200 min-w-[200px]">Nama Siswa</th>
                 <th class="py-3 px-3 text-center font-semibold bg-warm-100 text-slate-700 border-b border-r border-warm-200 w-24">Kelas</th>
+                <th class="py-3 px-3 text-center font-semibold bg-slate-100 text-slate-700 border-b border-r border-warm-200 w-32" title="Kolom pembanding murni, tidak memengaruhi perhitungan">Nilai Smt Lalu</th>
                 <th class="py-3 px-3 text-center font-bold bg-indigo-50 text-indigo-900 border-b border-r border-warm-200 w-36">Kolom 1: Nilai SAS (0–100)</th>
                 <th class="py-3 px-3 text-center font-bold bg-amber-50 text-amber-900 border-b border-r border-warm-200 w-40">Kolom 2: Remedial (A–E)</th>
                 <th class="py-3 px-3 text-center font-semibold bg-slate-100 text-slate-700 border-b border-r border-warm-200 w-32">Indeks Gabungan</th>
@@ -774,7 +776,7 @@
           </table>
         </div>
         <div class="px-5 py-3 bg-warm-50 border-t border-warm-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Tip: Salin 2 kolom dari Excel (<strong>Nilai SAS</strong> & huruf kategori <strong>A/B/C/D/E</strong>) lalu tempel (<strong>Ctrl+V</strong>) pada baris pertama Kolom 1.</span>
+          <span>Tip: Salin kolom dari Excel (<strong>Nilai Smt Lalu</strong>, <strong>Nilai SAS</strong>, & kategori <strong>A/B/C/D/E</strong>) lalu tempel (<strong>Ctrl+V</strong>) pada baris pertama.</span>
           <span class="text-brand-700 font-medium">Klik "Terapkan ke Rincian TP & STS" untuk langsung menguraikannya menjadi nilai TP 1–<span id="rem-tp-hint">5</span> & STS</span>
         </div>
       </div>
@@ -830,12 +832,12 @@
         { id: 's6', name: 'Eka Safitri', className: 'VIII-B', nis: '2026106' }
       ],
       targets: {
-        s1: { sas: 80, finalReport: 84, seed: 11 },
-        s2: { sas: 90, finalReport: 92, seed: 22 },
-        s3: { sas: 74, finalReport: 78, seed: 33 },
-        s4: { sas: 84, finalReport: 86, seed: 44 },
-        s5: { sas: 76, finalReport: 80, seed: 55 },
-        s6: { sas: 88, finalReport: 89, seed: 66 }
+        s1: { prevScore: 81, sas: 80, finalReport: 84, seed: 11 },
+        s2: { prevScore: 89, sas: 90, finalReport: 92, seed: 22 },
+        s3: { prevScore: 76, sas: 74, finalReport: 78, seed: 33 },
+        s4: { prevScore: 84, sas: 84, finalReport: 86, seed: 44 },
+        s5: { prevScore: 78, sas: 76, finalReport: 80, seed: 55 },
+        s6: { prevScore: 87, sas: 88, finalReport: 89, seed: 66 }
       },
       remedialInputs: {
         s1: { sasRaw: 72, remedialGrade: 'B' },
@@ -1329,6 +1331,7 @@
     function ensureTargetRecord(studentId, idx = 0) {
       if (!appState.targets[studentId]) {
         appState.targets[studentId] = {
+          prevScore: null,
           sas: null,
           finalReport: null,
           seed: (idx + 1) * 37
@@ -1475,7 +1478,7 @@
       if (students.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="8" class="py-12 px-4 text-center text-slate-400 text-xs">
+            <td colspan="9" class="py-12 px-4 text-center text-slate-400 text-xs">
               Belum ada siswa untuk ditampilkan. Silakan tambahkan siswa di tab <strong>1. Data Siswa & Kelas</strong>.
             </td>
           </tr>`;
@@ -1486,6 +1489,7 @@
         const rec = ensureTargetRecord(stu.id, rowIdx);
         const gen = generateComponentsForStudent(stu.id, rowIdx);
 
+        const prevInputVal = rec.prevScore !== null && rec.prevScore !== undefined ? rec.prevScore : '';
         const sasInputVal = rec.sas !== null && rec.sas !== undefined ? rec.sas : '';
         const finalInputVal = rec.finalReport !== null && rec.finalReport !== undefined ? rec.finalReport : '';
 
@@ -1498,22 +1502,31 @@
             <td class="sticky-col-1 py-2 px-2 text-center bg-white text-slate-500 border-r border-warm-200 font-medium">${rowIdx + 1}</td>
             <td class="sticky-col-2 py-2 px-3 bg-white font-semibold text-slate-800 border-r border-warm-200 truncate max-w-[220px]" title="${escapeHtml(stu.name)}">${escapeHtml(stu.name)}</td>
             <td class="py-2 px-3 text-center text-slate-600 border-r border-warm-100">${escapeHtml(stu.className)}</td>
+            <td class="p-0 border-r border-warm-100 bg-slate-50/60">
+              <input type="number" step="any" min="0" max="100"
+                placeholder="Pembanding"
+                value="${prevInputVal}"
+                data-row="${rowIdx}" data-col="0" data-student="${stu.id}" data-field="prevScore"
+                oninput="handleTargetInput(this, ${rowIdx})"
+                onpaste="handleTargetPaste(event, ${rowIdx}, 0)"
+                class="nilai-input w-full h-10 text-center bg-transparent text-slate-600 font-medium" />
+            </td>
             <td class="p-0 border-r border-warm-100 bg-indigo-50/30">
               <input type="number" step="any" min="0" max="100"
                 placeholder="0-100"
                 value="${sasInputVal}"
-                data-row="${rowIdx}" data-col="0" data-student="${stu.id}" data-field="sas"
+                data-row="${rowIdx}" data-col="1" data-student="${stu.id}" data-field="sas"
                 oninput="handleTargetInput(this, ${rowIdx})"
-                onpaste="handleTargetPaste(event, ${rowIdx}, 0)"
+                onpaste="handleTargetPaste(event, ${rowIdx}, 1)"
                 class="nilai-input w-full h-10 text-center bg-transparent text-slate-900 font-semibold" />
             </td>
             <td class="p-0 border-r border-warm-100 bg-brand-50/40">
               <input type="number" step="any" min="0" max="100"
                 placeholder="0-100"
                 value="${finalInputVal}"
-                data-row="${rowIdx}" data-col="1" data-student="${stu.id}" data-field="finalReport"
+                data-row="${rowIdx}" data-col="2" data-student="${stu.id}" data-field="finalReport"
                 oninput="handleTargetInput(this, ${rowIdx})"
-                onpaste="handleTargetPaste(event, ${rowIdx}, 1)"
+                onpaste="handleTargetPaste(event, ${rowIdx}, 2)"
                 class="nilai-input w-full h-10 text-center bg-transparent text-brand-950 font-bold" />
             </td>
             <td id="prev-avgtp-${stu.id}" class="py-2 px-3 text-center font-semibold bg-amber-50/30 text-amber-900 border-r border-warm-100">${avgTpText}</td>
@@ -1538,6 +1551,8 @@
       const rec = ensureTargetRecord(studentId, rowIdx);
       rec[field] = parsed;
       saveState();
+
+      if (field === 'prevScore') return;
 
       const gen = generateComponentsForStudent(studentId, rowIdx);
       const avgEl = document.getElementById(`prev-avgtp-${studentId}`);
@@ -1573,8 +1588,10 @@
           const validNum = (num !== null && !isNaN(num)) ? num : null;
 
           if (targetCol === 0) {
-            rec.sas = validNum;
+            rec.prevScore = validNum;
           } else if (targetCol === 1) {
+            rec.sas = validNum;
+          } else if (targetCol === 2) {
             rec.finalReport = validNum;
           }
         });
@@ -1582,7 +1599,7 @@
 
       saveState();
       renderTargetInputTable();
-      showToast('Data SAS & Nilai Akhir Rapor dari Excel berhasil ditempelkan!');
+      showToast('Data nilai dari Excel berhasil ditempelkan!');
     }
 
     // =========================================================================
@@ -1843,7 +1860,7 @@
       if (items.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="py-12 px-4 text-center text-slate-400 text-xs">
+            <td colspan="8" class="py-12 px-4 text-center text-slate-400 text-xs">
               Belum ada siswa untuk ditampilkan. Silakan tambahkan siswa di tab <strong>1. Data Siswa & Kelas</strong>.
             </td>
           </tr>`;
@@ -1865,6 +1882,8 @@
       }
 
       tbody.innerHTML = items.map((item, rowIdx) => {
+        const targetRec = ensureTargetRecord(item.student.id, rowIdx);
+        const prevValStr = targetRec.prevScore !== null && targetRec.prevScore !== undefined ? targetRec.prevScore : '';
         const sasValStr = item.sasRaw !== null ? item.sasRaw : '';
         const g = item.remedialGrade;
         const compText = item.composite !== null ? item.composite.toFixed(1) : '-';
@@ -1875,13 +1894,22 @@
             <td class="sticky-col-1 py-2 px-2 text-center bg-white text-slate-500 border-r border-warm-200 font-medium">${rowIdx + 1}</td>
             <td class="sticky-col-2 py-2 px-3 bg-white font-semibold text-slate-800 border-r border-warm-200 truncate max-w-[220px]" title="${escapeHtml(item.student.name)}">${escapeHtml(item.student.name)}</td>
             <td class="py-2 px-3 text-center text-slate-600 border-r border-warm-100">${escapeHtml(item.student.className)}</td>
+            <td class="p-0 border-r border-warm-100 bg-slate-50/60">
+              <input type="number" step="any" min="0" max="100"
+                placeholder="Pembanding"
+                value="${prevValStr}"
+                data-student="${item.student.id}"
+                oninput="handleRemedialPrevScoreInput(this)"
+                onpaste="handleRemedialPaste(event, ${rowIdx}, 0)"
+                class="nilai-input w-full h-10 text-center bg-transparent text-slate-600 font-medium" />
+            </td>
             <td class="p-0 border-r border-warm-100 bg-indigo-50/30">
               <input type="number" step="any" min="0" max="100"
                 placeholder="0-100"
                 value="${sasValStr}"
                 data-student="${item.student.id}"
                 oninput="handleRemedialSasInput(this)"
-                onpaste="handleRemedialPaste(event, ${rowIdx}, 0)"
+                onpaste="handleRemedialPaste(event, ${rowIdx}, 1)"
                 class="nilai-input w-full h-10 text-center bg-transparent text-slate-900 font-semibold" />
             </td>
             <td class="p-1.5 border-r border-warm-100 bg-amber-50/30 text-center">
@@ -1910,9 +1938,9 @@
 
       items.forEach(item => {
         const compEl = document.getElementById(`rem-comp-${item.student.id}`);
-        const finEl = document.getElementById(`rem-final-${item.student.id}`);
+        const finalEl = document.getElementById(`rem-final-${item.student.id}`);
         if (compEl) compEl.textContent = item.composite !== null ? item.composite.toFixed(1) : '-';
-        if (finEl) finEl.textContent = item.generatedFinal !== null ? item.generatedFinal : '-';
+        if (finalEl) finalEl.textContent = item.generatedFinal !== null ? item.generatedFinal : '-';
       });
 
       if (hasData && validFinals.length > 0) {
@@ -1925,6 +1953,19 @@
         document.getElementById('rem-range-stat').textContent = '-';
         document.getElementById('rem-avg-stat').textContent = 'Rata-rata: -';
       }
+    }
+
+    function handleRemedialPrevScoreInput(inputEl) {
+      const studentId = inputEl.dataset.student;
+      const raw = inputEl.value.trim();
+      let parsed = null;
+      if (raw !== '') {
+        parsed = Math.max(0, Math.min(100, parseFloat(raw)));
+        if (isNaN(parsed)) parsed = null;
+      }
+      const targetRec = ensureTargetRecord(studentId);
+      targetRec.prevScore = parsed;
+      saveState();
     }
 
     function handleRemedialSasInput(inputEl) {
@@ -1964,6 +2005,7 @@
         const stu = students[startRow + rOffset];
         if (!stu) return;
         const rec = ensureRemedialRecord(stu.id);
+        const targetRec = ensureTargetRecord(stu.id, startRow + rOffset);
         const cols = rowStr.split('\t');
 
         cols.forEach((cellStr, cOffset) => {
@@ -1971,8 +2013,11 @@
           const cleaned = cellStr.trim();
           if (targetCol === 0) {
             const num = cleaned === '' ? null : Math.max(0, Math.min(100, parseFloat(cleaned.replace(',', '.'))));
-            rec.sasRaw = (num !== null && !isNaN(num)) ? num : null;
+            targetRec.prevScore = (num !== null && !isNaN(num)) ? num : null;
           } else if (targetCol === 1) {
+            const num = cleaned === '' ? null : Math.max(0, Math.min(100, parseFloat(cleaned.replace(',', '.'))));
+            rec.sasRaw = (num !== null && !isNaN(num)) ? num : null;
+          } else if (targetCol === 2) {
             const upper = cleaned.toUpperCase();
             rec.remedialGrade = ['A', 'B', 'C', 'D', 'E'].includes(upper) ? upper : '';
           }
@@ -1981,7 +2026,7 @@
 
       saveState();
       renderRemedialTable();
-      showToast('Data Nilai SAS & Kategori Remedial dari Excel berhasil ditempelkan!');
+      showToast('Data nilai dari Excel berhasil ditempelkan!');
     }
 
     function applyRemedialToMainGenerator() {
